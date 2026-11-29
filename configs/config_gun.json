@@ -31,6 +31,7 @@
                 "rotation_speed":0,
                 "damage":80,
                 "zlayer_drawing":1,
+                "spriteRotation":90,
                 "img_path":"Sprites/Bullets/Bullet_6x16.png"
                 }
         
@@ -71,6 +72,7 @@
                 "rotation_speed":0,
                 "damage":50,
                 "zlayer_drawing":1,
+                "spriteRotation":90,
                 "img_path":"Sprites/Bullets/Bullet_6x16.png"
                     }
                                   }    
@@ -111,6 +113,7 @@
                 "rotation_speed":0,
                 "damage":300,
                 "zlayer_drawing":1,
+                "spriteRotation":90,
                 "img_path":"Sprites/Bullets/Bullet_6x16.png"
                 }
         
@@ -149,6 +152,7 @@
                 "rotation_speed":0,
                 "damage":80,
                 "zlayer_drawing":1,
+                "spriteRotation":90,
                 "img_path":"Sprites/Bullets/Bullet_6x16.png"
                 }
         
@@ -189,6 +193,7 @@
                 "rotation_speed":0,
                 "damage":80,
                 "zlayer_drawing":1,
+                "spriteRotation":90,
                 "img_path":"Sprites/Bullets/Bullet_6x16.png"
                 }
         

@@ -32,3 +32,12 @@ class Distracting(State):
         # the state end condition        
         if self.timer_complete:
             self.emit('DEATH')
+
+    # apply damage function, handles death too
+    def apply_damage(self,gameobj,damage):
+        
+        pass
+    
+    # handle collision damage etc
+    def handle_collision(self,game_object:object,axis:str):
+       pass

@@ -20,6 +20,7 @@
             "speed":100,
             "damage":10,
             "allowed_collisions":["Wall","Circles","Bullet"],
+            "targetGameObjectTypePriorityList":["Distraction","Player"],
 
             "movement_raycast_init":{
             "casted_rays":3,

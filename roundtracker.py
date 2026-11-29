@@ -8,17 +8,13 @@ from States.RoundTracker.easteregg import EasterEgg
 from States.RoundTracker.roundinprogress import RoundInProgress
 from States.RoundTracker.roundend import RoundEnd
 from States.RoundTracker.roundstart import RoundStart
+from pynaccle.configs import configData
 from pynaccle.tilemap import tilemapProcessor
 from pynaccle.objectsystem import objectManager
 
 
 pygame.font.init()
 
-
-# load in parameters
-with open(os.path.join(os.path.dirname(__file__),'configs','config_enemy.json'),'r') as enemy_attributes_file:
-
-    enemy_parameters = json.load(enemy_attributes_file)
 
 
 # "MANAGER":{
@@ -73,7 +69,7 @@ class Round_Tracker(RoundTrackerStateMachine):
         self.spawners = {}
 
         # create spawners and init them
-        for enemy in enemy_parameters:
+        for enemy in configData.loadedConfigs['enemy']:
             self.spawners[enemy] = Spawner(enemyType=enemy)
             self.spawners[enemy].parent_node = self
 
@@ -176,15 +172,15 @@ class Spawner(Timer):
         if self.parent_node.round_number <= 10:
 
             self.totalToSpawn = math.ceil(min(0.09*(self.parent_node.round_number**2 -0.0029) * (self.parent_node.round_number + 23.958),100))
-            enemy_parameters[self.enemyType]["health"] = 50 + (100 * self.parent_node.round_number)
-            self.maxAllowedAlive = 1
+            configData.loadedConfigs['enemy'][self.enemyType]["health"] = 50 + (100 * self.parent_node.round_number)
+            self.maxAllowedAlive = 3
             self.timer_limit = max(2*0.5**(self.parent_node.round_number-1),0.1)
 
 
         elif self.parent_node.round_number > 10:
 
             self.totalToSpawn = math.ceil(min(0.09*(self.parent_node.round_number**2 -0.0029) * (self.parent_node.round_number + 23.958),100))
-            enemy_parameters[self.enemyType]["health"] = 950 * (1.1 ** (self.parent_node.round_number-9))
+            configData.loadedConfigs['enemy'][self.enemyType]["health"] = 950 * (1.1 ** (self.parent_node.round_number-9))
             self.maxAllowedAlive = 100
             self.timer_limit = max(2*0.5**(self.parent_node.round_number-1),0.1)
 
@@ -213,7 +209,7 @@ class Spawner(Timer):
             enemy_object = objectManager.inactive_pool[self.enemyType][0]
 
             # init object
-            set_attributes(game_object=enemy_object,attributes=enemy_parameters[self.enemyType])
+            set_attributes(game_object=enemy_object,attributes=configData.loadedConfigs['enemy'][self.enemyType])
             enemy_object.init()
             store_original_vars(game_object=enemy_object)
             # enemy_object.spawn(random.choice(self.parent_node.spawnLocations))
@@ -237,5 +233,4 @@ class Spawner(Timer):
 
             self.spawn_enemy()
 
-round_manager = Round_Tracker()
-round_manager.init()
+

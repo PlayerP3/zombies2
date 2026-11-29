@@ -23,6 +23,7 @@ class Idle(State):
 
         # set sprite sheet to be idle animation
         self.parent_node.update_data()  
+        
 
         # run move and collide, end condition is in here
         self.parent_node.move_and_collide()  
@@ -65,7 +66,7 @@ class Idle(State):
 
             if game_object.object_of_origin == 'Enemy':
 
-                if game_object.__class__.__name__ == 'Enemy':
+                if game_object.__class__.__name__ in ['Zombie']:
 
                     if game_object not in self.parent_node.nearbyObjs:
 

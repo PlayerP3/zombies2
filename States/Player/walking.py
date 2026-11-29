@@ -90,6 +90,9 @@ class Walking(State):
             if event.key == pygame.K_e:
                 self.parent_node.is_interacting = False
 
+            if event.key == pygame.K_x:
+                if self.parent_node.canThrow:
+                    self.parent_node.use_throwable()
 
 
     def end_condition(self):

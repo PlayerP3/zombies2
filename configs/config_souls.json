@@ -3,6 +3,7 @@
     "SoulInit":{
 
         "img_path":"Sprites/Soulbox/Soul_16x16.png",
-        "speed":200
+        "speed":200,
+        "targetGameObjectTypePriorityList":["Soulbox"]
     }
 }}

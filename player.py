@@ -14,6 +14,7 @@ from pynaccle.inventory import Inventory
 from pynaccle.objectsystem import objectManager
 from pynaccle.configs import configData
 import numpy as np
+from pyglm import glm
 
 
 pygame.font.init()
@@ -180,24 +181,79 @@ class Player(Moveable_Object,StateMachine):
     def update_shooting_target_position(self):
 
         # get mouse pos
+        # pygame.mouse.set_pos((gameScreen.fullscreen_width/2,gameScreen.fullscreen_height/2))
         mouse_pos = pygame.mouse.get_pos()
+        # mouse_pos = (gameScreen.fullscreen_width/2,gameScreen.fullscreen_height/2)
+        
+        # given screen width, and screen height express mouse pos on a scale of -1 to 1
+        ndcX = (mouse_pos[0]/gameScreen.fullscreen_width - 0.5) * 2 
+        ndcY = (mouse_pos[1]/gameScreen.fullscreen_height - 0.5) * -2 
+        
+        # model matrix to account for the fact everything is shifted and centered such that top left is the
+        # ndcX = 0
+        # ndcY = 0
+        
+        # add offset, dont need it now, but when we add camera offset back it will be adjusting this view matrix
+        viewMatrix = glm.mat4(1.0)
+        viewMatrix = glm.translate(viewMatrix,glm.vec3(gameScreen.windows[self.surface_to_draw_on].bg_offset_x,-gameScreen.windows[self.surface_to_draw_on].bg_offset_y,0))
+        
+        ### ORTHOGRAPHIC MATRIX ###
+        orthographicMatrix = glm.ortho((-gameScreen.windows[self.surface_to_draw_on].win_width/2)/gameScreen.zoom,(gameScreen.windows[self.surface_to_draw_on].win_width/2)/gameScreen.zoom,(-gameScreen.windows[self.surface_to_draw_on].win_height/2)/gameScreen.zoom,(gameScreen.windows[self.surface_to_draw_on].win_height/2)/gameScreen.zoom,0,100)
+        # orthographicMatrix = glm.ortho((-gameScreen.fullscreen_width/2)/gameScreen.zoom,(gameScreen.fullscreen_width/2)/gameScreen.zoom,(-gameScreen.fullscreen_height/2)/gameScreen.zoom,(gameScreen.fullscreen_height/2)/gameScreen.zoom,0,100)
+        # orthographicMatrix = glm.ortho(((-gameScreen.fullscreen_width)/2)/gameScreen.zoom,(gameScreen.fullscreen_width/2)/gameScreen.zoom,(-gameScreen.fullscreen_height/2)/gameScreen.zoom,(gameScreen.fullscreen_height/2)/gameScreen.zoom,0,100)
 
-        # adjust mouse position because of rescaling
-        # x = (mouse_pos[0]/(gameScreen.fullscreen_width/gameScreen.windows[self.surface_to_draw_on].win.get_width()) - gameScreen.windows[self.surface_to_draw_on].bg_offset_x)/gameScreen.windows[self.surface_to_draw_on].zoom
-        # y = (mouse_pos[1]/(gameScreen.fullscreen_height/gameScreen.windows[self.surface_to_draw_on].win.get_height()) - gameScreen.windows[self.surface_to_draw_on].bg_offset_y)/gameScreen.windows[self.surface_to_draw_on].zoom
 
-        x = ((mouse_pos[0]/(gameScreen.fullscreen_width/gameScreen.windows['win'].win_width)) - (gameScreen.windows['win'].win_width//2) - (gameScreen.windows[self.surface_to_draw_on].bg_offset_x))
-        y = ((mouse_pos[1]/(gameScreen.fullscreen_height/gameScreen.windows['win'].win_height)) - (gameScreen.windows['win'].win_height//2) - (gameScreen.windows[self.surface_to_draw_on].bg_offset_y))
-        # print(x,y)
 
-        # print(self.hurtbox.center)
-
-        self.shooting_target_position = (x,y)
+        # get combined inverse matric
+        inverseMatrix = glm.inverse(orthographicMatrix*viewMatrix)
+        
+        # get mouse x and y by taking inverse
+        newMousePos = inverseMatrix * glm.vec4(ndcX,ndcY,0,1)
+        
+        # get only x and y of vector
+        x,y = newMousePos.x,newMousePos.y
+        
+        self.shooting_target_position = (x,-y)
         self.weapon.shooting_start_position = self.hurtbox.center
 
     def swap_weapon(self):
 
         swap_weapon(self)
+        
+    def use_throwable(self):
+        # init obj to to be thrown so it getsa thrown immediately
+        # get obj
+        objToThrow = self.inventory.inventory['L2ItemSlot'][0]
+        
+        # init obj
+        objToThrow.init()
+        
+        # setting start and target pos
+        objToThrow.start_position = self.hurtbox.center
+        objToThrow.hurtbox.center = self.hurtbox.center
+        objToThrow.target_position = self.shooting_target_position
+
+        objToThrow.length_to_target = (Vector2(objToThrow.target_position) - Vector2(objToThrow.hurtbox.center)).length()
+
+        # set bullet direction/current angle
+        direction_vectorX, direction_vectorY = Vector2(objToThrow.target_position) - Vector2(objToThrow.start_position)
+
+        # update movement vector
+        objToThrow.add_movement_vector(unique_id='movement',direction_vectorX=direction_vectorX,direction_vectorY=direction_vectorY,
+                                                    acceleration=objToThrow.acceleration,max_value=0,acceleration_rate_change='negative',
+                                                    delete_on_max_value=True)
+        # find current angle
+        objToThrow.currentAngle = (direction_vectorX,direction_vectorY,0)
+        
+        objToThrow.is_active = True
+        
+        objToThrow.pathing = 'regular'
+        
+        self.inventory.inventory['L2ItemSlot'].remove(objToThrow)
+
+        # objToThrow.state = objToThrow.states['THROWN']
+        objectManager.add_game_object_to_active_pool(objToThrow)
+
         
     # function deplete/increase stamina
     def update_stamina(self):

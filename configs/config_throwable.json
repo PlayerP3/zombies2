@@ -11,9 +11,11 @@
         "object_of_origin":"Player",
         "travelTimeTimeLimit":-1,
         "canRicochetOffWalls":true,
+        "collisionDetectionDistance":400,
         "rotation_speed":30,
-        "damage":300,
+        "damage":1200,
         "zlayer_drawing":1,
+        "spriteRotation":90,
         "img_path":"Sprites/Bullets/Bullet_6x16.png"
             }    
 }

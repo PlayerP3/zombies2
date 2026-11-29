@@ -39,7 +39,7 @@ core = Pyn.Engine()
 
 core.init(states={'SPLASH':Splash(),'GAMEPLAY':Gameplay(),'PAUSED':Paused(),'QUIT':Quit()},
           classMappings={'Wallbuy':Wallbuy,'BgTile':BgTile,'Door':Door,'Wall':Wall,'SpawnPoint':SpawnPoint,'Bench':Bench,'Soulbox':Soulbox,'Chunk':Chunk,'Roulette':Roulette,'Weaponbox':Weaponbox},hitboxMetadataJSON='configs/config_hitboxes.json',
-          configs=['configs/config_player.json','configs/config_hud_elements.json','configs/config_buildable.json','configs/config_params.json','configs/config_throwable.json'],gameObjectClass_inactivePoolNumber={Zombie:500,Soul:200,Distraction:50,Bullet:1500}
+          configDir='configs',gameObjectClass_inactivePoolNumber={Zombie:500,Soul:200,Distraction:50,Bullet:1500}
           )
 
 # spawn initial bg objects
@@ -80,7 +80,6 @@ from pynaccle.pathfinding import Pathfinding,build_astar_graph,build_true_cleara
 import cProfile
 import pstats
 import pynaccle.interactable
-from roundtracker import round_manager
 from player import Player
 from item import Item
 
@@ -89,22 +88,22 @@ from pynaccle.hud import HUD_element
 from pynaccle.objectsystem import objectManager
 import wallbuy
 from pynaccle.wall import *
+from roundtracker import Round_Tracker
 
 from quest import *
 
 # set random seed
 random.seed()
 
-# # add objects to inactive pool
-# objectManager.inactive_pool["Zombie"] = [Zombie() for _ in range(500)]
-# objectManager.inactive_pool["Soul"] = [Soul() for _ in range(200)]
-
-
 # player
 player = Player()
 player.start(attributes=core.configData.loadedConfigs['player'])
 core.objectManager.player = player
 core.objectManager.player.spawn((0,0),vertice='center')
+
+# create round manager
+round_manager = Round_Tracker()
+round_manager.init()
 
 def update_health_hud(hud_element:HUD_element):
 
@@ -116,37 +115,28 @@ def update_health_text_hud(hud_element:HUD_element):
 
     # create text for current health
     text = f"{int(core.objectManager.player.health)}/{core.objectManager.player.total_health}"
-
     hud_element.img_path = text
-
 
 def update_round_number_hud(hud_element:HUD_element):
 
     # create text for current health
     text = f"{round_manager.round_number}"
-
     hud_element.img_path = text
-
 
 def update_ammo_text_hud(hud_element:HUD_element):
 
     # create text for current health
     text = f"{core.objectManager.player.weapon.bullets_remaining_in_mag}/{core.objectManager.player.weapon.total_ammo_stock}"
-
     hud_element.img_path = text
-
 
 def update_points_hud(hud_element:HUD_element):
 
     # create text for current health
     text = f"{core.objectManager.player.money}"
-
     hud_element.img_path = text
 
 
 def run():
-
-    
 
     # create tile map
     # build astar graph
@@ -211,9 +201,6 @@ def run():
     # for buildable in buildable_parameters:
     for buildable in core.configData.loadedConfigs['buildable']:
 
-        # add image path
-        # buildableData[buildable] = buildable_parameters[buildable]['img_path']
-
         # add as key in player collected parts
         player.collectedParts[buildable] = []
         
@@ -224,7 +211,7 @@ def run():
 
             set_attributes(game_object=gameobj,attributes=core.configData.loadedConfigs['buildable'][buildable]["Parts"][bPart])
             gameobj.init()
-            gameobj.spawn(pos=gameobj.spawnLocation,vertice='topleft')
+            gameobj.move_to(pos=gameobj.spawnLocation,vertice='topleft')
 
             # set buidlable object
             gameobj.buildableObject = buildable
@@ -255,7 +242,7 @@ def run():
     while core.playing:
 
         core.update()
-        core.clock.tick(60)
+        core.clock.tick(core.configData.loadedConfigs['params']['gameFPS'])
         # print(core.clock.get_fps())
 
         # quit_log += 1/60

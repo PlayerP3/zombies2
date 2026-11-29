@@ -11,13 +11,6 @@ from pynaccle.animatedsprite import AnimatedSprite
 from States.Soulbox.idle import Idle
 from States.Soulbox.filled import Filled
 
-# load soul config data
-
-with open(os.path.join(os.path.dirname(__file__),'configs','config_souls.json'),'r') as soulbox_attributes_file:
-
-    soulbox_parameters = json.load(soulbox_attributes_file)
-
-
 class Soul(Moveable_Object):
 
     def __init__(self,attachedSoulbox:object=None):
@@ -32,9 +25,12 @@ class Soul(Moveable_Object):
 
     # collision check
     def collision_check(self,axis:str='y'):
+        
+        # filter game objs
+        filteredObjs = self.get_filtered_surrounding_objects(self.targetGameObjectTypePriorityList)
 
         # go through all possible game objects
-        for game_object in self.surroundingGameObjects:
+        for game_object in filteredObjs:
 
             if game_object != self.attachedSoulbox:
                 continue
@@ -68,9 +64,6 @@ class Soul(Moveable_Object):
             # draw surface
             # self.draw_surface(position=self.hurtbox.center)
             self.submit_to_render()
-
-            # update movement vars
-            self.update_movement()
 
             # movement
             self.move_and_collide()
@@ -124,8 +117,6 @@ class Soulbox(Interactable):
     def handle_collision(self,axis:str):
 
         self.state.handle_collision()
-
-       
                 
                 
     def update_data(self):
@@ -158,7 +149,7 @@ class Soulbox(Interactable):
                     soulObj.attachedSoulbox = self
 
                     # init soul
-                    set_attributes(game_object=soulObj,attributes=soulbox_parameters[self.name]['SoulInit'])
+                    set_attributes(game_object=soulObj,attributes=configData.loadedConfigs['souls'][self.name]['SoulInit'])
                     soulObj.init()
                     soulObj.spawn(pos=game_object.hurtbox.center)
                     directionVectorX,directionVectorY = find_direction_vector(game_object.hurtbox.center,self.hurtbox.center)
