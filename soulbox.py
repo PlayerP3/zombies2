@@ -117,53 +117,5 @@ class Soulbox(Interactable):
     def handle_collision(self,axis:str):
 
         self.state.handle_collision()
-                
-                
-    def update_data(self):
 
-        self.update_position()
-
-        if self.soulsCollected < self.soulsToCollect:
-            self.process_interactions()
-
-    def process_interactions(self):
-
-        for game_object in self.nearbyObjs:
-
-            collision,hitbox = self.hitbox_collision(game_object=game_object)
-
-            # if no collision then remove it
-            if not collision:
-
-                self.nearbyObjs.remove(game_object)
-
-                continue
-            
-            # if there is a collision check if the obj is still active
-            elif collision:
-
-                if not game_object.is_active:
-
-                    # create soul
-                    soulObj = objectManager.inactive_pool['Soul'][0]
-                    soulObj.attachedSoulbox = self
-
-                    # init soul
-                    set_attributes(game_object=soulObj,attributes=configData.loadedConfigs['souls'][self.name]['SoulInit'])
-                    soulObj.init()
-                    soulObj.spawn(pos=game_object.hurtbox.center)
-                    directionVectorX,directionVectorY = find_direction_vector(game_object.hurtbox.center,self.hurtbox.center)
-                    soulObj.add_movement_vector(unique_id='movement',direction_vectorX=directionVectorX,direction_vectorY=directionVectorY,
-                                                            acceleration=soulObj.acceleration,max_value=soulObj.acceleration)
-                    soulObj.currentAngle = (directionVectorX,directionVectorY,0)
-                    objectManager.add_game_object_to_active_pool(soulObj)
-                    self.nearbyObjs.remove(game_object)
-
-
-
-                   
-
-
-
-
-
+        

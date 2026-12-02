@@ -13,6 +13,7 @@ from pynaccle.screen import gameScreen
 from pynaccle.inventory import Inventory
 from pynaccle.objectsystem import objectManager
 from pynaccle.configs import configData
+from pynaccle.reticle import Reticle
 import numpy as np
 from pyglm import glm
 
@@ -36,6 +37,10 @@ class Player(Moveable_Object,StateMachine):
         self.movementy = [0,0] # index 0 is no movement, -1 up, 1 down
 
         self.mouse_pos = (0,0)
+        
+        # get reticle 
+        self.reticle = Reticle()
+        self.reticleChoice = None
 
         # create inventory obj
         self.inventory = Inventory()
@@ -84,7 +89,6 @@ class Player(Moveable_Object,StateMachine):
     def start(self,attributes:dict):
 
         set_attributes(game_object=self,attributes=attributes)
-        # self.shader = 'dissolve'
         self.init()
         store_original_vars(game_object=self)
 
@@ -112,6 +116,11 @@ class Player(Moveable_Object,StateMachine):
                                             invert_direction_vectors_on_collision=False,delete_on_max_value=False)
         
         self.states['RUNNING'].timer_speed = 0.1
+        
+        # init reticle
+        self.reticle.parentNode = self
+        self.reticle.init()
+        
         super().init()
 
         
@@ -179,41 +188,8 @@ class Player(Moveable_Object,StateMachine):
 
     # update shooting target position
     def update_shooting_target_position(self):
-
-        # get mouse pos
-        # pygame.mouse.set_pos((gameScreen.fullscreen_width/2,gameScreen.fullscreen_height/2))
-        mouse_pos = pygame.mouse.get_pos()
-        # mouse_pos = (gameScreen.fullscreen_width/2,gameScreen.fullscreen_height/2)
         
-        # given screen width, and screen height express mouse pos on a scale of -1 to 1
-        ndcX = (mouse_pos[0]/gameScreen.fullscreen_width - 0.5) * 2 
-        ndcY = (mouse_pos[1]/gameScreen.fullscreen_height - 0.5) * -2 
-        
-        # model matrix to account for the fact everything is shifted and centered such that top left is the
-        # ndcX = 0
-        # ndcY = 0
-        
-        # add offset, dont need it now, but when we add camera offset back it will be adjusting this view matrix
-        viewMatrix = glm.mat4(1.0)
-        viewMatrix = glm.translate(viewMatrix,glm.vec3(gameScreen.windows[self.surface_to_draw_on].bg_offset_x,-gameScreen.windows[self.surface_to_draw_on].bg_offset_y,0))
-        
-        ### ORTHOGRAPHIC MATRIX ###
-        orthographicMatrix = glm.ortho((-gameScreen.windows[self.surface_to_draw_on].win_width/2)/gameScreen.zoom,(gameScreen.windows[self.surface_to_draw_on].win_width/2)/gameScreen.zoom,(-gameScreen.windows[self.surface_to_draw_on].win_height/2)/gameScreen.zoom,(gameScreen.windows[self.surface_to_draw_on].win_height/2)/gameScreen.zoom,0,100)
-        # orthographicMatrix = glm.ortho((-gameScreen.fullscreen_width/2)/gameScreen.zoom,(gameScreen.fullscreen_width/2)/gameScreen.zoom,(-gameScreen.fullscreen_height/2)/gameScreen.zoom,(gameScreen.fullscreen_height/2)/gameScreen.zoom,0,100)
-        # orthographicMatrix = glm.ortho(((-gameScreen.fullscreen_width)/2)/gameScreen.zoom,(gameScreen.fullscreen_width/2)/gameScreen.zoom,(-gameScreen.fullscreen_height/2)/gameScreen.zoom,(gameScreen.fullscreen_height/2)/gameScreen.zoom,0,100)
-
-
-
-        # get combined inverse matric
-        inverseMatrix = glm.inverse(orthographicMatrix*viewMatrix)
-        
-        # get mouse x and y by taking inverse
-        newMousePos = inverseMatrix * glm.vec4(ndcX,ndcY,0,1)
-        
-        # get only x and y of vector
-        x,y = newMousePos.x,newMousePos.y
-        
-        self.shooting_target_position = (x,-y)
+        self.shooting_target_position = (self.reticle.gameworldMousePos)
         self.weapon.shooting_start_position = self.hurtbox.center
 
     def swap_weapon(self):
@@ -288,7 +264,17 @@ class Player(Moveable_Object,StateMachine):
 
         # update position
         self.update_position()
+        
+        # update reticle
+        self.reticle.update()
     
         # self.draw_surface(position=self.hurtbox.center)
         
+
+# reticle sprite becomes mouse sprite
+# there are two positions, one is the reticle position, and the other is the mouse position
+# the mouse position always tries to reach the reticle position
+# when you shoot, the reticle position is moved if the weapon has high reticle kickback
+# so the mouse pos will try to move towards it
+# when recoil is applied, we move the mouse pos, then ther
     

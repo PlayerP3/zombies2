@@ -14,7 +14,8 @@ class Weaponbox(Roulette):
 
     def __init__(self):
 
-        Roulette.__init__(self)
+        # Roulette.__init__(self)
+        super().__init__()
 
     def init(self):
 
@@ -22,6 +23,7 @@ class Weaponbox(Roulette):
 
         # self.options = {k:v for k,v in gun_parameters.items()}
         self.options = gun_parameters
+
 
     # what happens when pickup is done like changing stats etc
     def pay(self,gameobj):

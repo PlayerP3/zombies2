@@ -2544,7 +2544,8 @@
                 },
                 "class": "Soulbox",
                 "inaccessible":true,
-                "name":"TestTubes"
+                "name":"TestTubes",
+                "collisionDetectionDistanceInTiles":20
             },
             "(-416.0, -352.0)": {
                 "AnimatedSprite": {

@@ -1,5 +1,5 @@
 
-import pygame,random,json,os,sys
+import pygame,random,json,os,sys,math
 
 # set working dir to current game
 os.chdir(os.path.dirname(__file__))
@@ -135,7 +135,7 @@ def update_points_hud(hud_element:HUD_element):
     text = f"{core.objectManager.player.money}"
     hud_element.img_path = text
 
-
+print
 def run():
 
     # create tile map
@@ -211,7 +211,7 @@ def run():
 
             set_attributes(game_object=gameobj,attributes=core.configData.loadedConfigs['buildable'][buildable]["Parts"][bPart])
             gameobj.init()
-            gameobj.move_to(pos=gameobj.spawnLocation,vertice='topleft')
+            gameobj.spawn(pos=gameobj.spawnLocation,vertice='topleft')
 
             # set buidlable object
             gameobj.buildableObject = buildable
@@ -237,6 +237,14 @@ def run():
     # start game
 
     core.state.enter()
+    
+    # img = pygame.image.load('Sprites/Reticles/PlusReticle_16x16.png').convert_alpha() # you could also load an image
+    # surf = pygame.Surface((16,16),pygame.SRCALPHA)
+    # surf.blit(img,(0,0))
+    # # surf.fill((120, 50, 50))        # and use that as your surface
+    # color = pygame.cursors.Cursor((8, 8), surf)
+    # pygame.mouse.set_cursor(color)
+
 
     quit_log = 0
     while core.playing:

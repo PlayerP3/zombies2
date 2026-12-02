@@ -1,0 +1,27 @@
+{"Plus":
+    {
+    "zlayer_drawing":100,
+    "object_of_origin":"Player",
+    "hurtbox_width":16,
+    "hurtbox_height":16,
+    "name":"Player",
+  
+
+    "img_path":"Sprites/Reticles/Plus_16x16.png",
+    "zoom":1
+    },
+
+"Cross":
+    {
+    "zlayer_drawing":100,
+    "object_of_origin":"Player",
+    "hurtbox_width":16,
+    "hurtbox_height":16,
+    "name":"Player",
+    "_currentAngle":45,
+
+    "img_path":"Sprites/Reticles/Plus_16x16.png",
+    "zoom":1
+    }
+
+}

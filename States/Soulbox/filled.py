@@ -21,15 +21,13 @@ class Filled(State):
 
     def update(self):
 
-        # set sprite sheet to be idle animation
-        self.parent_node.update_data()  
-
         # run move and collide, end condition is in here
         self.parent_node.move_and_collide()  
 
         # draw surface
         self.parent_node.submit_to_render()
         
+        self.parent_node.update_position()
         # if interacting obj then start interating timer
         # self.parent_node.run_interaction_timer()
 

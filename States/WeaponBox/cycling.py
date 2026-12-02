@@ -53,6 +53,7 @@ class Cycling(State):
         if self.timer_complete:
 
             self.emit('DISPLAY')
+        # print(self.parent_node.animationPlayer.currentFrameNumber)
 
 
     def collision_check(self,axis:str='y'):

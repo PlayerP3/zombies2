@@ -35,11 +35,13 @@ class Splash(State):
         # self.parent_node.screenManager.windows['win'].track_position()
 
         # get mouse pos
-        mouse_pos = pygame.mouse.get_pos()
+        # mouse_pos = pygame.mouse.get_pos()
 
-        x = (mouse_pos[0]/(self.parent_node.screenManager.fullscreen_width/self.parent_node.screenManager.windows['win'].win_width)) - (self.parent_node.screenManager.windows['win'].win_width//2) 
-        y = (mouse_pos[1]/(self.parent_node.screenManager.fullscreen_height/self.parent_node.screenManager.windows['win'].win_height)) - (self.parent_node.screenManager.windows['win'].win_height//2)
+        # x = (mouse_pos[0]/(self.parent_node.screenManager.fullscreen_width/self.parent_node.screenManager.windows['win'].win_width)) - (self.parent_node.screenManager.windows['win'].win_width//2) 
+        # y = (mouse_pos[1]/(self.parent_node.screenManager.fullscreen_height/self.parent_node.screenManager.windows['win'].win_height)) - (self.parent_node.screenManager.windows['win'].win_height//2)
         
+        # update reticle
+        self.parent_node.reticle.update()
         # print(x,y)
 
         # submit event processing
@@ -52,7 +54,7 @@ class Splash(State):
         for hudElement in self.parent_node.overlay.active_elements:
 
             # check collision
-            if hudElement.hurtbox.collidepoint((x,y)):
+            if hudElement.hurtbox.collidepoint((self.parent_node.reticle.gameworldMousePos)):
 
                 self.option_select = hudElement.name
                 # print(hudElement.hurtbox.center,hudElement.hurtbox.width,hudElement.hurtbox.height)

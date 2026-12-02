@@ -7,6 +7,7 @@
     "sprite_offsety":-8,
     "name":"Player",
     "money":10000,
+    "reticleChoice":"Plus",  
 
     "img_path":"Sprites/Cards/Hearts/A_23x36.png",
     "spriteWidth":23,
