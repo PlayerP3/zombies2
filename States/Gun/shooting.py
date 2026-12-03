@@ -24,7 +24,9 @@ class Shooting(State):
         # submit event processing
         self.submit_event_processing()
 
-
+        # increase recoil
+        self.parent_node.change_recoil_chance('increase')
+        
         # check if bullets can be fired
         self.parent_node.can_shot_be_fired()
 

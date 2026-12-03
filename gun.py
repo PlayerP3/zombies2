@@ -68,6 +68,8 @@ class Gun(Weapon,GunStateMachine):
             self.states[x].parent_node = self
 
         self.state = self.states['IDLE']
+        
+        store_original_vars(self)
 
         super().init()
 
@@ -105,6 +107,7 @@ class Gun(Weapon,GunStateMachine):
                     store_original_vars(game_object=bullet)
 
                     bullet.pathing = 'regular'
+                    
 
                     # setting start and target pos
                     bullet.start_position = self.shooting_start_position
@@ -112,7 +115,9 @@ class Gun(Weapon,GunStateMachine):
                     bullet.target_position = self.final_endpoints[i]
                     
                     # determine movement
-                    directionVectorX,directionVectorY = find_direction_vector(bullet.hurtbox.center,bullet.target_position)
+                    directionVectorX,directionVectorY = self.apply_recoil(find_direction_vector(bullet.hurtbox.center,bullet.target_position))
+                    
+                    
                     bullet.add_movement_vector(unique_id='movement',direction_vectorX=directionVectorX,direction_vectorY=directionVectorY,
                                                             acceleration=bullet.acceleration,max_value=bullet.acceleration)
 

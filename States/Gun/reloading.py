@@ -18,6 +18,9 @@ class Reloading(State):
 
         # reset interactions
         self.parent_node.wielded_by.is_interacting = False
+        
+        self.parent_node.reset_recoil_chance()
+        
 
     def update(self):
 
@@ -75,3 +78,8 @@ class Reloading(State):
                     
 
 
+    def completed(self):
+        
+        # reset recoil chance
+        self.parent_node.reset_recoil_chance()
+        return super().completed()

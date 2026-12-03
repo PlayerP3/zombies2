@@ -24,6 +24,9 @@ class Idle(State):
         # draw surface
         # self.parent_node.draw_surface(position=self.parent_node.hurtbox.center)
         
+        # reduce recoil
+        self.parent_node.change_recoil_chance('decrease')
+        
         if self.parent_node.is_shooting:
 
             if self.parent_node.bullets_remaining_in_mag:
