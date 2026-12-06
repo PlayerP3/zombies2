@@ -39,7 +39,9 @@
                 "img_path":"Sprites/Bullets/Bullet_6x16.png"
                 }
         
-                                    }    
+                                    },
+                                    
+        "raycastAttributes":{}
             },
 
 

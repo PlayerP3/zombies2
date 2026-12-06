@@ -15,6 +15,7 @@ from States.Game.gameplay import Gameplay
 from States.Game.quit import Quit
 from wallbuy import Wallbuy
 from pynaccle.animatedsprite import AnimatedSprite
+from pynaccle.sdf import LineSegment
 from pynaccle.bgtile import BgTile
 from door import Door
 from pynaccle.wall import Wall
@@ -135,7 +136,7 @@ def update_points_hud(hud_element:HUD_element):
     text = f"{core.objectManager.player.money}"
     hud_element.img_path = text
 
-print
+
 def run():
 
     # create tile map
@@ -245,10 +246,16 @@ def run():
     # color = pygame.cursors.Cursor((8, 8), surf)
     # pygame.mouse.set_cursor(color)
 
-
+    s = LineSegment()
+    s.hurtbox.center = (0,0)
+    s.init_sprite()
+    s.zoom=3
+    s.zlayer_drawing = 200
+    s.shader = 'segment_sdf'
     quit_log = 0
     while core.playing:
 
+        s.submit_to_render()
         core.update()
         core.clock.tick(core.configData.loadedConfigs['params']['gameFPS'])
         # print(core.clock.get_fps())

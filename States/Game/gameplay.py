@@ -27,7 +27,7 @@ class Gameplay(State):
 
         # self.parent_node.screenManager.windows['win'].pos = (400,400)
         self.parent_node.screenManager.windows['win'].focus = self.parent_node.objectManager.player.hurtbox.center
-        self.parent_node.screenManager.windows['win'].track_object_spring()
+        self.parent_node.screenManager.windows['win'].track_object()
         # self.parent_node.screenManager.windows['win'].track_object_spring()
 
         # self.parent_node.screenManager.windows['fog_of_war'].bg_offset_x = self.parent_node.screenManager.windows['win'].bg_offset_x
@@ -60,8 +60,8 @@ class Gameplay(State):
         # pynaccle.camera.track_position(window=pynaccle.windows.win)
         # self.parent_node.screenManager.windows['win'].pos = self.parent_node.objectManager.player.hurtbox.center
 
-        self.parent_node.screenManager.windows['win'].focus = self.parent_node.objectManager.player.hurtbox.topleft
-        self.parent_node.screenManager.windows['win'].track_object_spring()
+        self.parent_node.screenManager.windows['win'].focus = self.parent_node.objectManager.player.hurtbox.center
+        self.parent_node.screenManager.windows['win'].track_object()
 
         # self.parent_node.screenManager.windows['playeroverlay'].win.fill((0,0,0,0))
         
@@ -70,6 +70,8 @@ class Gameplay(State):
         
         self.parent_node.objectManager.update_background_objects()
         self.parent_node.objectManager.update_game_objects()
+        # self.parent_node.screenManager.windows['win'].bg_offset_x = 0
+        # self.parent_node.screenManager.windows['win'].bg_offset_y = 0
         
         # run quests
         questManager.update()
