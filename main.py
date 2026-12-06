@@ -246,16 +246,18 @@ def run():
     # color = pygame.cursors.Cursor((8, 8), surf)
     # pygame.mouse.set_cursor(color)
 
-    s = LineSegment()
-    s.hurtbox.center = (0,0)
-    s.init_sprite()
-    s.zoom=3
-    s.zlayer_drawing = 200
-    s.shader = 'segment_sdf'
-    quit_log = 0
+    # s = LineSegment()
+    # s.hurtbox.center = (0,0)
+    # s.init_sprite()
+    # s.zoom=3
+    # s.lineEndWorldPos = (0,0)
+    # s.lineStartWorldPos = (32,32)
+    # s.zlayer_drawing = 200
+    # s.shader = 'segment_sdf'
+    # quit_log = 0
     while core.playing:
 
-        s.submit_to_render()
+        # s.submit_to_render()
         core.update()
         core.clock.tick(core.configData.loadedConfigs['params']['gameFPS'])
         # print(core.clock.get_fps())

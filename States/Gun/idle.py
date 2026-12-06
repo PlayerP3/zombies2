@@ -24,6 +24,9 @@ class Idle(State):
         # draw surface
         # self.parent_node.draw_surface(position=self.parent_node.hurtbox.center)
         
+        # update raycast
+        self.parent_node.visualise_raycast()
+        
         # reduce recoil
         self.parent_node.change_recoil_chance('decrease')
         
