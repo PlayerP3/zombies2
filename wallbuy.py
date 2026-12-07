@@ -5,8 +5,9 @@ from pynaccle.objectsystem import objectManager
 import json
 import numpy as np
 from item import Item
-from gun import gun_parameters,Gun
+from gun import Gun
 from pynaccle.interactable import Interactable
+from pynaccle.configs import configData
 
 class Wallbuy(Interactable):
 
@@ -49,7 +50,7 @@ class Wallbuy(Interactable):
             elif self.name not in gameobj.inventory.inventory['weapons']:
         
                 gameobj.money -= self.cost
-                give_weapon(gameobj=gameobj,weaponName=self.name,weaponClass=Gun,weaponParams=gun_parameters)
+                give_weapon(gameobj=gameobj,weaponName=self.name,weaponClass=Gun,weaponParams=configData.loadedConfigs['gun'])
 
     def update_data(self):
 

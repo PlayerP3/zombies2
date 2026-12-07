@@ -8,7 +8,8 @@ from States.WeaponBox.cycling import Cycling
 from States.WeaponBox.display import Display
 from States.WeaponBox.reset import Reset
 from States.WeaponBox.idle import Idle
-from gun import gun_parameters,Gun
+from gun import Gun
+from pynaccle.configs import configData
 
 class Weaponbox(Roulette):
 
@@ -22,7 +23,7 @@ class Weaponbox(Roulette):
         super().init()
 
         # self.options = {k:v for k,v in gun_parameters.items()}
-        self.options = gun_parameters
+        self.options = configData.loadedConfigs['gun']
 
 
     # what happens when pickup is done like changing stats etc
@@ -91,7 +92,7 @@ class Weaponbox(Roulette):
 
     def pay(self):
 
-        give_weapon(self.purchasingObj,self.finalDisplay,weaponClass=Gun,weaponParams=gun_parameters)
+        give_weapon(self.purchasingObj,self.finalDisplay,weaponClass=Gun,weaponParams=configData.loadedConfigs['gun'])
         self.finalDisplay = None
         
                 # give_weapon(gameobj=gameobj,weaponName=self.buildableObject,weaponClass=Gun,weaponParams=gun_parameters)

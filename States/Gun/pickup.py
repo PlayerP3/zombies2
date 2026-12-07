@@ -25,6 +25,9 @@ class Pickup(State):
 
     def update(self):
 
+        # update raycast
+        # self.parent_node.visualise_raycast()
+        
         # submit event processing
         self.submit_event_processing()
 

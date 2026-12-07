@@ -9,7 +9,7 @@ from pynaccle.objectsystem import objectManager
 from pynaccle.pathfinding import *
 from pynaccle.inventory import gameInventory
 from pynaccle.animatedsprite import AnimatedSprite
-from gun import gun_parameters,Gun
+from gun import Gun
 from States.Bench.buildablebuilt import BuildableBuilt
 from States.Bench.buildabletaken import BuildableTaken
 from States.Bench.idle import Idle
@@ -149,7 +149,7 @@ class Bench(Interactable):
     # give weapon function
     def give_weapon(self,gameobj):
 
-        give_weapon(gameobj=gameobj,weaponName=self.buildableObject,weaponClass=Gun,weaponParams=gun_parameters)
+        give_weapon(gameobj=gameobj,weaponName=self.buildableObject,weaponClass=Gun,weaponParams=configData.loadedConfigs['gun'])
 
         
 

@@ -22,9 +22,9 @@
     "x_metres_before_collision_detection":100,
 
     "movement_raycast_init":{
-        "casted_rays":180,
-        "raycast_depth":150,
-        "raycast_width":50
+        "raycastNumber":180,
+        "raycastDepth":150,
+        "raycastWidth":50
         },
 
 
@@ -33,9 +33,9 @@
         "magazine_size":16,
         "ranks":["A","K","Q","J","1","2","3","4"],
         "suits":["Hearts","Diamonds"],
-        "casted_rays":3,
-        "raycast_depth":300,
-        "raycast_width":60,
+        "raycastNumber":3,
+        "raycastDepth":300,
+        "raycastWidth":60,
         "fire_rate":7,
         "reload_speed":2,
 

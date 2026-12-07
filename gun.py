@@ -13,39 +13,20 @@ from States.Gun.pullout import Pullout
 # from States.Gun.racking import Racking
 from States.Gun.tbns import Tbns
 
-# load files in
-with open(os.path.join(os.path.dirname(__file__),'configs/config_gun.json'),'r') as gun_attributes_file:
 
-    gun_parameters = json.load(gun_attributes_file)
-
-class GunStateMachine(StateMachine):
-
-    def __init__(self):
-
-        StateMachine.__init__(self)
-
-    def update(self):
-
-        if self.state.done:
-            
-            self.transition_to_next_state()
-            # print(self.state.__class__.__name__)
-
-        
-        self.state.update()
 
 # different decks
 # e.g deck of hearts, deck of spades, deck of clubs, deck of fire and ice
 # each deck gives the cards a different effect 
 # each deck contains the same types of cards 1,2,3,4,5,j,q,k,A. the card number is linked to the probibility of the deck effect triggering + a set chance
 
-class Gun(Weapon,GunStateMachine):
+class Gun(Weapon,StateMachine):
 
     def __init__(self,spreadReduction:float=0.6):
 
         self.spreadReduction = spreadReduction
 
-        Weapon.__init__(self)
+        super().__init__()
        
 
     def init(self):
@@ -79,7 +60,13 @@ class Gun(Weapon,GunStateMachine):
         self.total_ammo_stock = self.original_vars['total_ammo_stock']
         self.bullets_remaining_in_mag = self.magazine_size
         
+    def update(self):
+    
+        if self.state.done:
+            
+            self.transition_to_next_state()
         
+        self.state.update()
 
         
     def init_projectiles(self): 

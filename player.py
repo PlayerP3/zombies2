@@ -1,6 +1,6 @@
 import pygame,os,re,sys
 from pygame.math import Vector2
-from gun import Gun,gun_parameters
+from gun import Gun
 from pynaccle.statemachine import StateMachine
 from States.Player.idle import Idle
 from States.Player.walking import Walking
@@ -75,7 +75,7 @@ class Player(Moveable_Object,StateMachine):
         # give starting weapon, added to inventory in give wepaon function
         self.weapon = None
         self.inventory.inventory['weapons'] = []
-        give_weapon(gameobj=self,weaponName=self.starting_weapon,weaponClass=Gun,weaponParams=gun_parameters)
+        give_weapon(gameobj=self,weaponName=self.starting_weapon,weaponClass=Gun,weaponParams=configData.loadedConfigs['gun'])
         
         # remove after testing
         self.inventory.add_item(k1='L2ItemSlot',v=objectManager.inactive_pool['Distraction'][0])

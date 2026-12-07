@@ -23,9 +23,9 @@
             "targetGameObjectTypePriorityList":["Distraction","Player"],
 
             "movement_raycast_init":{
-            "casted_rays":3,
-            "raycast_depth":150,
-            "raycast_width":60
+            "raycastNumber":3,
+            "raycastDepth":150,
+            "raycastWidth":60
             }
         }
 }

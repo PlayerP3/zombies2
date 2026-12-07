@@ -4,9 +4,9 @@
         {
         "magazine_size":30,
         "total_ammo_stock":150,
-        "casted_rays":3,
-        "raycast_depth":300,
-        "raycast_width":60,
+        "raycastNumber":3,
+        "raycastDepth":300,
+        "raycastWidth":60,
         "fire_rate":18,
         "reload_speed":2,
         "pullout_time":2,
@@ -16,7 +16,7 @@
         "recoilChance":0,
         "maxRecoilChance":100,
         "recoilChanceBuildUpRate":15,
-        "recoilStrength":10,
+        "recoilStrength":30,
         "img_path":"Sprites/Weapons/Regular_32x15.png",
         "inWeaponBox":true,
 
@@ -41,7 +41,14 @@
         
                                     },
                                     
-        "raycastAttributes":{}
+        "raycastAttributes":{
+            "raycastNumber":2,
+            "raycastDepth":150,
+            "raycastWidth":0,
+            "raycastOffset":0,
+            "raycastType":1,
+            "drawRaycast":true
+        }
             },
 
 
@@ -50,9 +57,9 @@
         {
         "magazine_size":8,
         "total_ammo_stock":48,
-        "casted_rays":3,
-        "raycast_depth":300,
-        "raycast_width":60,
+        "raycastNumber":3,
+        "raycastDepth":300,
+        "raycastWidth":60,
         "fire_rate":12,
         "reload_speed":2,
         "pullout_time":1,
@@ -81,7 +88,16 @@
                 "spriteRotation":90,
                 "img_path":"Sprites/Bullets/Bullet_6x16.png"
                     }
-                                  }    
+                                  },
+                                    
+        "raycastAttributes":{
+            "raycastNumber":1,
+            "raycastDepth":150,
+            "raycastWidth":0,
+            "raycastOffset":0,
+            "raycastType":0,
+            "drawRaycast":true
+        }
             },
 
 
@@ -90,9 +106,9 @@
         {
         "magazine_size":2,
         "total_ammo_stock":16,
-        "casted_rays":9,
-        "raycast_depth":100,
-        "raycast_width":60,
+        "raycastNumber":9,
+        "raycastDepth":100,
+        "raycastWidth":60,
         "fire_rate":12,
         "reload_speed":2,
         "pullout_time":1,
@@ -123,7 +139,17 @@
                 "img_path":"Sprites/Bullets/Bullet_6x16.png"
                 }
         
-                                    }    
+                                    },
+                                    
+        "raycastAttributes":{
+            "raycastNumber":1,
+            "raycastDepth":50,
+            "raycastWidth":0,
+            "raycastOffset":0,
+            "raycastType":0,
+            "drawRaycast":true
+        }
+
             },
 
     "RobotBoy":
@@ -131,9 +157,9 @@
         {
         "magazine_size":300,
         "total_ammo_stock":900,
-        "casted_rays":3,
-        "raycast_depth":300,
-        "raycast_width":60,
+        "raycastNumber":3,
+        "raycastDepth":300,
+        "raycastWidth":60,
         "fire_rate":32,
         "reload_speed":2,
         "pullout_time":2,
@@ -166,7 +192,16 @@
                 "img_path":"Sprites/Bullets/Bullet_6x16.png"
                 }
         
-                                    }    
+                                    },
+                                    
+        "raycastAttributes":{
+            "raycastNumber":1,
+            "raycastDepth":50,
+            "raycastWidth":0,
+            "raycastOffset":0,
+            "raycastType":0,
+            "drawRaycast":true
+        }    
             },
 
     
@@ -176,9 +211,9 @@
         {
         "magazine_size":1200,
         "total_ammo_stock":2400,
-        "casted_rays":3,
-        "raycast_depth":300,
-        "raycast_width":60,
+        "raycastNumber":3,
+        "raycastDepth":300,
+        "raycastWidth":60,
         "fire_rate":32,
         "reload_speed":2,
         "pullout_time":2,
@@ -211,6 +246,15 @@
                 "img_path":"Sprites/Bullets/Bullet_6x16.png"
                 }
         
-                                    }    
+                                    },
+                                    
+        "raycastAttributes":{
+            "raycastNumber":1,
+            "raycastDepth":50,
+            "raycastWidth":0,
+            "raycastOffset":0,
+            "raycastType":0,
+            "drawRaycast":true
+        }    
             }
 }
