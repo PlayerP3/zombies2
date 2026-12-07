@@ -26,7 +26,7 @@ class Idle(State):
         
         # update raycast
         self.parent_node.visualise_raycast()
-        
+                
         # reduce recoil
         self.parent_node.change_recoil_chance('decrease')
         

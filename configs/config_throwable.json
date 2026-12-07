@@ -11,7 +11,7 @@
         "object_of_origin":"Player",
         "travelTimeTimeLimit":-1,
         "canRicochetOffWalls":true,
-        "collisionDetectionDistance":400,
+        "collisionDetectionDistanceInTiles":4,
         "rotation_speed":30,
         "damage":1200,
         "zlayer_drawing":1,
