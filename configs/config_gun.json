@@ -106,9 +106,6 @@
         {
         "magazine_size":2,
         "total_ammo_stock":16,
-        "raycastNumber":9,
-        "raycastDepth":100,
-        "raycastWidth":60,
         "fire_rate":12,
         "reload_speed":2,
         "pullout_time":1,
@@ -142,7 +139,7 @@
                                     },
                                     
         "raycastAttributes":{
-            "raycastNumber":1,
+            "raycastNumber":5,
             "raycastDepth":50,
             "raycastWidth":0,
             "raycastOffset":0,

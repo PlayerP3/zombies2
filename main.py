@@ -85,7 +85,7 @@ from player import Player
 from item import Item
 
 import pynaccle.moveableobject
-from pynaccle.hud import HUD_element
+from pynaccle.hud import HUD_element,HUD_Element_SDF
 from pynaccle.objectsystem import objectManager
 import wallbuy
 from pynaccle.wall import *
@@ -145,6 +145,7 @@ def run():
     build_true_clearance_graph()
 
     # create hud elements
+    new_health_hud = HUD_Element_SDF()
     current_health_hud = HUD_element()
     empty_health_hud = HUD_element()
     current_health_text_hud = HUD_element()
@@ -157,6 +158,7 @@ def run():
     pauseQuitHud = HUD_element()
 
     # change text hud img path
+    new_health_hud.init(attributes=core.configData.loadedConfigs['hud_elements']['NewHealthHUD'])
     current_health_hud.init(attributes=core.configData.loadedConfigs['hud_elements']['CurrentHealthHUD'])
     empty_health_hud.init(attributes=core.configData.loadedConfigs['hud_elements']['EmptyHealthHUD'])
     current_health_text_hud.init(attributes=core.configData.loadedConfigs['hud_elements']['CurrentHealthTextHUD'])
@@ -176,7 +178,8 @@ def run():
     points_hud.extraProcessing.append(update_points_hud)
     
 
-    # add to hud element group                                                                             
+    # add to hud element group
+    core.overlay.add_element(group='PlayerHealth',hud_element=new_health_hud)                                                                             
     core.overlay.add_element(group='PlayerHealth',hud_element=current_health_hud)
     core.overlay.add_element(group='PlayerHealth',hud_element=empty_health_hud)
     core.overlay.add_element(group='PlayerHealth',hud_element=current_health_text_hud)

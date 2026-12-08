@@ -20,6 +20,28 @@
         "winPosWidthRatio":-0.5,
         "winPosHeightRatio":-0.5},
 
+    "NewHealthHUD":{
+        "zlayer_drawing":2,
+        "rect_colour":"red",
+        "object_of_origin":"HUD_Element",
+        "hurtbox_width":23,
+        "hurtbox_height":36,
+        "name":"CurrentHealthHUD",
+        "shader":"heartbeat",
+
+        "img_path":"Sprites/Miscellaneous/HealthBars/HealthBarFull_32x4.png",
+        "spriteWidth":160,
+        "spriteHeight":160,
+        "spriteWidthScale":5,
+        "spriteHeightScale":5,
+        "zoom":1,
+
+        "vertice":"topleft",
+        "surface_to_draw_on":"win",
+
+        "winPosWidthRatio":-0.75,
+        "winPosHeightRatio":-0.75},
+
         
     "EmptyHealthHUD":{
         "zlayer_drawing":1,
