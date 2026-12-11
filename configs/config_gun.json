@@ -2,7 +2,7 @@
     "AssaultRifle":
 
         {
-        "magazine_size":30,
+        "magazine_size":300,
         "total_ammo_stock":150,
         "raycastNumber":3,
         "raycastDepth":300,
@@ -15,7 +15,7 @@
         "weight":0.5,
         "recoilChance":0,
         "maxRecoilChance":100,
-        "recoilChanceBuildUpRate":0,
+        "recoilChanceBuildUpRate":100,
         "recoilStrength":30,
         "img_path":"Sprites/Weapons/Regular_32x15.png",
         "inWeaponBox":true,
@@ -27,7 +27,7 @@
                 "spriteHeight":36,
                 "hurtbox_width":6,
                 "hurtbox_height":12,
-                "speed":500,
+                "speed":900,
                 "sine_movement_amplitude":1,
                 "object_of_origin":"Player",
                 "movement_type":"normal",
