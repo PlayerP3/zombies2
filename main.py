@@ -145,9 +145,8 @@ def run():
     build_true_clearance_graph()
 
     # create hud elements
-    new_health_hud = HeartBeatMonitor()
-    current_health_hud = HUD_element()
-    empty_health_hud = HUD_element()
+    heartbeat_health_hud = HeartBeatMonitor()
+    ecg_monitor = HUD_element()
     current_health_text_hud = HUD_element()
     round_number_hud = HUD_element()
     ammo_text_hud = HUD_element()
@@ -158,10 +157,8 @@ def run():
     pauseQuitHud = HUD_element()
 
     # change text hud img path
-    new_health_hud.init(attributes=core.configData.loadedConfigs['hud_elements']['NewHealthHUD'])
-    current_health_hud.init(attributes=core.configData.loadedConfigs['hud_elements']['CurrentHealthHUD'])
-    empty_health_hud.init(attributes=core.configData.loadedConfigs['hud_elements']['EmptyHealthHUD'])
-    current_health_text_hud.init(attributes=core.configData.loadedConfigs['hud_elements']['CurrentHealthTextHUD'])
+    heartbeat_health_hud.init(attributes=core.configData.loadedConfigs['hud_elements']['HeartbeatHealthHUD'])
+    ecg_monitor.init(attributes=core.configData.loadedConfigs['hud_elements']['HeartbeatMonitorHUD'])
     round_number_hud.init(attributes=core.configData.loadedConfigs['hud_elements']['RoundNumberHUD'])
     ammo_text_hud.init(attributes=core.configData.loadedConfigs['hud_elements']['AmmoTextHUD'])
     points_hud.init(attributes=core.configData.loadedConfigs['hud_elements']['PointsHUD'])
@@ -171,7 +168,6 @@ def run():
     pauseQuitHud.init(attributes=core.configData.loadedConfigs['hud_elements']['PauseQuitHUD'])
 
     # add any extra processing
-    current_health_hud.extraProcessing.append(update_health_hud)
     current_health_text_hud.extraProcessing.append(update_health_text_hud)
     round_number_hud.extraProcessing.append(update_round_number_hud)
     ammo_text_hud.extraProcessing.append(update_ammo_text_hud)
@@ -179,10 +175,8 @@ def run():
     
 
     # add to hud element group
-    core.overlay.add_element(group='PlayerHealth',hud_element=new_health_hud)                                                                             
-    core.overlay.add_element(group='PlayerHealth',hud_element=current_health_hud)
-    core.overlay.add_element(group='PlayerHealth',hud_element=empty_health_hud)
-    core.overlay.add_element(group='PlayerHealth',hud_element=current_health_text_hud)
+    core.overlay.add_element(group='PlayerHealth',hud_element=heartbeat_health_hud)     
+    core.overlay.add_element(group='PlayerHealth',hud_element=ecg_monitor)                                                                            
     core.overlay.add_element(group='RoundNumber',hud_element=round_number_hud)
     core.overlay.add_element(group='Ammo',hud_element=ammo_text_hud)
     core.overlay.add_element(group='Points',hud_element=points_hud)

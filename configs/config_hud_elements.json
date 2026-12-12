@@ -1,26 +1,5 @@
 {
-    "CurrentHealthHUD":{
-        "zlayer_drawing":2,
-        "rect_colour":"red",
-        "object_of_origin":"HUD_Element",
-        "hurtbox_width":23,
-        "hurtbox_height":36,
-        "name":"CurrentHealthHUD",
-
-        "img_path":"Sprites/Miscellaneous/HealthBars/HealthBarFull_32x4.png",
-        "spriteWidth":32,
-        "spriteHeight":4,
-        "spriteWidthScale":5,
-        "spriteHeightScale":5,
-        "zoom":3,
-
-        "vertice":"topleft",
-        "surface_to_draw_on":"win",
-
-        "winPosWidthRatio":-0.5,
-        "winPosHeightRatio":-0.5},
-
-    "NewHealthHUD":{
+    "HeartbeatHealthHUD":{
         "zlayer_drawing":2,
         "rect_colour":"red",
         "object_of_origin":"HUD_Element",
@@ -30,62 +9,41 @@
         "shader":"heartbeat",
 
         "img_path":"Sprites/Miscellaneous/HealthBars/HealthBarFull_32x4.png",
+        "spriteWidth":76,
+        "spriteHeight":96,
+        "spriteWidthScale":5,
+        "spriteHeightScale":5,
+        "zoom":1,
+
+        "vertice":"center",
+        "surface_to_draw_on":"win",
+
+        "winPosWidthRatio":-0.75,
+        "winPosHeightRatio":-0.75},
+    
+    "HeartbeatMonitorHUD":{
+        "zlayer_drawing":1,
+        "rect_colour":"red",
+        "object_of_origin":"HUD_Element",
+        "hurtbox_width":23,
+        "hurtbox_height":36,
+        "name":"CurrentHealthHUD",
+        "shader":"default",
+
+        "img_path":"Sprites/Miscellaneous/HealthMonitor/HealthMonitor4_96x96.png",
         "spriteWidth":160,
         "spriteHeight":160,
         "spriteWidthScale":5,
         "spriteHeightScale":5,
         "zoom":1,
 
-        "vertice":"topleft",
+        "vertice":"center",
         "surface_to_draw_on":"win",
 
         "winPosWidthRatio":-0.75,
-        "winPosHeightRatio":-0.75},
+        "winPosHeightRatio":-0.74},
 
-        
-    "EmptyHealthHUD":{
-        "zlayer_drawing":1,
-        "rect_colour":"red",
-        "object_of_origin":"HUD_Element",
-        "hurtbox_width":23,
-        "hurtbox_height":36,
-        "name":"EmptyHealthHUD",
 
-        "img_path":"Sprites/Miscellaneous/HealthBars/HealthBarEmpty_32x4.png",
-        "spriteWidth":32,
-        "spriteHeight":4,
-        "spriteWidthScale":5,
-        "spriteHeightScale":5,
-        "surface_to_draw_on":"win",
-        "zoom":3,
-
-        "vertice":"topleft",
-
-        "winPosWidthRatio":-0.5,
-        "winPosHeightRatio":-0.5},
-
-    "CurrentHealthTextHUD":{
-        "zlayer_drawing":3,
-        "rect_colour":"red",
-        "object_of_origin":"HUD_Element",
-        "hurtbox_width":23,
-        "hurtbox_height":36,
-        "name":"CurrentHealthTextHUD",
-
-        "img_path":"0",
-        "spriteWidth":10,
-        "spriteHeight":23,
-        "spriteWidthScale":1,
-        "spriteHeightScale":1,
-        "zoom":3,
-
-        "is_text":true,
-        "surface_to_draw_on":"win",
-
-        "vertice":"center",
-
-        "winPosWidthRatio":-0.5,
-        "winPosHeightRatio":-0.5},
         
     "AmmoTextHUD":{
         "zlayer_drawing":2,
