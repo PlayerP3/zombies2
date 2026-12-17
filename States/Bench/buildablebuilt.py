@@ -23,6 +23,7 @@ class BuildableBuilt(State):
         # init item sprite
         self.parent_node.buildableSprite.hurtbox.center = (self.parent_node.hurtbox.centerx,self.parent_node.hurtbox.centery - 14)
         
+        
         self.parent_node.display_message.update_message('Hold E to equip')
 
         # set new time limit

@@ -52,6 +52,8 @@ class Splash(State):
 
         # check for collision of mouse pos with options
         for hudElement in self.parent_node.overlay.active_elements:
+            
+            # set shader back to default
 
             # check collision
             if hudElement.hurtbox.collidepoint((self.parent_node.reticle.gameworldMousePos)):

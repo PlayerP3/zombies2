@@ -1,6 +1,7 @@
 {"tileSize":32,
 "gameFPS":60,
-"gameReticleChoice":"Plus"}
+"gameReticleChoice":"Plus",
+"spritePaddingFactor":2}
 
 
 

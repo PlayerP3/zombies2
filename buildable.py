@@ -119,6 +119,7 @@ class Bench(Interactable):
 
         self.buildableSprite = AnimatedSprite()
         self.buildableSprite.zlayer_drawing = self.zlayer_drawing + 1
+        self.buildableSprite.shader = 'highlight'
         
         # set states
          # init state machine
